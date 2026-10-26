@@ -28,3 +28,12 @@ generators=[
 for generator in generators:
     print(f"Running {generator}")
     runpy.run_path(base_path/"error_generator"/f"{generator}.py")
+
+
+batch1 = data_path / "batch_1"
+batch1.mkdir(exist_ok=True)
+for name in ["regions", "products", "promotions", "stores", "loyalty_customers", "sales"]:
+    (batch1 / f"{name}.csv").write_bytes((data_path / f"{name}.csv").read_bytes())
+
+print("Running batch2_generator")
+runpy.run_path(base_path / "batch2_generator.py")
