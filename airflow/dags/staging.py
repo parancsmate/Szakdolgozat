@@ -2,12 +2,15 @@ from datetime import datetime
 
 from airflow import DAG
 from airflow.providers.standard.operators.python import PythonOperator
+from airflow.sdk import Param
 
 from src.staging.staging_loader import (
     check_source,
     load_csv_to_staging,
     validate_staging,
 )
+
+DATA_DIR = "/opt/airflow/data/batch_{{ params.batch }}"
 
 
 STAGING_CONFIGS = {
