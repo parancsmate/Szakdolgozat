@@ -36,14 +36,20 @@ CREATE TABLE staging.sales (
     quantity        VARCHAR,
     unit_price      VARCHAR,
     total_price     VARCHAR,
-    payment_type    VARCHAR
+    payment_type    VARCHAR,
+    load_id         VARCHAR   NOT NULL,
+    source_row      INTEGER   NOT NULL,
+    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
 );
 
 CREATE TABLE staging.stores (
     store_id        VARCHAR,
     store_name      VARCHAR,
     store_type      VARCHAR,
-    region_id       VARCHAR
+    region_id       VARCHAR,
+    load_id         VARCHAR   NOT NULL,
+    source_row      INTEGER   NOT NULL,
+    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
 );
 
 CREATE TABLE staging.loyalty_customers (
@@ -52,7 +58,10 @@ CREATE TABLE staging.loyalty_customers (
     last_name       VARCHAR,
     gender          VARCHAR,
     birth_date      VARCHAR,
-    region_id       VARCHAR
+    region_id       VARCHAR,
+    load_id         VARCHAR   NOT NULL,
+    source_row      INTEGER   NOT NULL,
+    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
 );
 
 CREATE TABLE staging.products (
@@ -60,7 +69,10 @@ CREATE TABLE staging.products (
     product_code    VARCHAR,
     category        VARCHAR,
     unit_price      VARCHAR,
-    is_active       VARCHAR
+    is_active       VARCHAR,
+    load_id         VARCHAR   NOT NULL,
+    source_row      INTEGER   NOT NULL,
+    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
 );
 
 CREATE TABLE staging.promotions (
@@ -69,13 +81,19 @@ CREATE TABLE staging.promotions (
     discount_percent VARCHAR,
     promotion_name  VARCHAR,
     start_date      VARCHAR,
-    end_date        VARCHAR
+    end_date        VARCHAR,
+    load_id         VARCHAR   NOT NULL,
+    source_row      INTEGER   NOT NULL,
+    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
 );
 
 CREATE TABLE staging.regions (
     region_id       VARCHAR,
     country         VARCHAR,
-    city            VARCHAR
+    city            VARCHAR,
+    load_id         VARCHAR   NOT NULL,
+    source_row      INTEGER   NOT NULL,
+    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
 );
 
 
