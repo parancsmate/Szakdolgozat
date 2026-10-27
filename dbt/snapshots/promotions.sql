@@ -1,5 +1,5 @@
 
-{% snapshot promotions_snapshot %}
+{% snapshot promotions %}
 
 {{
     config(
@@ -23,6 +23,6 @@ SELECT
     discount_percent,
     start_date,
     end_date
-FROM {{ ref('hst_promotions') }}
+FROM {{ ref('v_promotions') }}
 
 {% endsnapshot %}

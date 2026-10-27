@@ -1,5 +1,5 @@
 
-{% snapshot customers_snapshot %}
+{% snapshot customers %}
 
 {{
     config(
@@ -23,6 +23,6 @@ SELECT
     gender,
     birth_date,
     region_id
-FROM {{ ref('hst_customers') }}
+FROM {{ ref('v_customers') }}
 
 {% endsnapshot %}

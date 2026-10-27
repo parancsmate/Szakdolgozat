@@ -1,5 +1,5 @@
 
-{% snapshot products_snapshot %}
+{% snapshot products %}
 
 {{
     config(
@@ -21,6 +21,6 @@ SELECT
     category,
     unit_price,
     is_active
-FROM {{ ref('hst_products') }}
+FROM {{ ref('v_products') }}
 
 {% endsnapshot %}

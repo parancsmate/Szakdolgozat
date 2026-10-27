@@ -1,5 +1,5 @@
 
-{% snapshot stores_snapshot %}
+{% snapshot stores %}
 
 {{
     config(
@@ -19,6 +19,6 @@ SELECT
     store_name,
     store_type,
     region_id
-FROM {{ ref('hst_stores') }}
+FROM {{ ref('v_stores') }}
 
 {% endsnapshot %}

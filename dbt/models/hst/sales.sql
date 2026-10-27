@@ -1,3 +1,8 @@
+{{ config(
+    materialized='incremental',
+    unique_key='sales_id'
+) }}
+
 SELECT DISTINCT
     {{ safe_int('sales_id') }} AS sales_id,
     {{ parse_date('sales_date') }} AS sales_date,
