@@ -26,33 +26,21 @@ with DAG(
     run_hst = BashOperator(
         task_id="run_hst_models",
         bash_command=DBT_COMMAND.format(
-            command=(
-                "run --select "
-                "hst_products hst_customers hst_promotions "
-                "hst_stores hst_regions hst_sales"
-            )
+            command="run --select path:models/hst"
         ),
     )
 
     test_hst = BashOperator(
         task_id="test_hst_models",
         bash_command=DBT_COMMAND.format(
-            command=(
-                "test --select "
-                "hst_products hst_customers hst_promotions "
-                "hst_stores hst_regions hst_sales"
-            )
+            command="test --select path:models/hst"
         ),
     )
 
     snapshot_dimensions = BashOperator(
         task_id="snapshot_hst",
         bash_command=DBT_COMMAND.format(
-            command=(
-                "snapshot --select "
-                "products_snapshot customers_snapshot "
-                "promotions_snapshot stores_snapshot"
-            )
+            command="snapshot --select path:snapshots"
         ),
     )
 
