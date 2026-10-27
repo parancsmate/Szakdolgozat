@@ -1,20 +1,7 @@
-
-{{ config(
-    materialized='view',
-    schema='hst',
-    alias='hst_stores'
-) }}
-
 SELECT DISTINCT
-    store_id::INTEGER AS store_id,
-
-    NULLIF(TRIM(store_name::TEXT), '')
-        AS store_name,
-
-    NULLIF(TRIM(store_type::TEXT), '')
-        AS store_type,
-
-    NULLIF(TRIM(region_id::TEXT), '')::INTEGER
-        AS region_id
+    {{ safe_int('store_id') }} AS store_id,
+    {{ clean_text('store_name') }} AS store_name,
+    {{ clean_text('store_type') }} AS store_type,
+    {{ safe_int('region_id') }} AS region_id
 
 FROM {{ source('staging', 'stores') }}
