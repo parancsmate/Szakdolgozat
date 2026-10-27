@@ -174,7 +174,7 @@ CREATE TABLE dwh.fact_sales (
     quantity        INTEGER,
     unit_price      NUMERIC(12, 2),
     total_price     NUMERIC(12, 2),
-    discount        NUMERIC(5, 2),
+    discount_amount NUMERIC(12, 2),
     payment_type    VARCHAR(50),
 
     CONSTRAINT fk_fact_date
