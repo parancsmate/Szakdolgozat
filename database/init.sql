@@ -146,6 +146,7 @@ CREATE TABLE dwh.dim_products (
     product_code    VARCHAR(50),
     category        VARCHAR(100),
     unit_price      NUMERIC(12, 2),
+    price_band      VARCHAR(20),
     is_active       BOOLEAN,
     valid_from      DATE NOT NULL,
     valid_to        DATE
@@ -156,6 +157,7 @@ CREATE TABLE dwh.dim_promotions (
     promotion_id    INTEGER NOT NULL,
     product_id      INTEGER,
     discount_percent INTEGER,
+    discount_band   VARCHAR(20),
     promotion_name  VARCHAR(100),
     start_date      DATE,
     end_date        DATE
@@ -163,6 +165,7 @@ CREATE TABLE dwh.dim_promotions (
 
 CREATE TABLE dwh.fact_sales (
     sales_key       BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    sales_id        INTEGER NOT NULL,
     date_key        INTEGER NOT NULL,
     store_key       INTEGER NOT NULL,
     customer_key    INTEGER,
@@ -172,6 +175,7 @@ CREATE TABLE dwh.fact_sales (
     unit_price      NUMERIC(12, 2),
     total_price     NUMERIC(12, 2),
     discount        NUMERIC(5, 2),
+    payment_type    VARCHAR(50),
 
     CONSTRAINT fk_fact_date
         FOREIGN KEY (date_key)
