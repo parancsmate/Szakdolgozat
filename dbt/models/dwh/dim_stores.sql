@@ -26,9 +26,9 @@ SELECT
 
 FROM store_versions v
 LEFT JOIN {{ ref('map_store_type') }} t
-    ON t.source_value = LOWER(TRIM(v.store_type))
+    ON LOWER(TRIM(v.store_type)) = t.source_value
 LEFT JOIN current_regions r
-    ON r.region_id = v.region_id
+    ON v.region_id = r.region_id
 
 UNION ALL
 
