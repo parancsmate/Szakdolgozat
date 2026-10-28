@@ -1,0 +1,30 @@
+models:
+  - name: sales
+    columns:
+      - name: sales_id
+        data_tests: [unique, not_null]
+
+  - name: v_customers
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+
+  - name: v_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: v_stores
+    columns:
+      - name: store_id
+        data_tests: [unique, not_null]
+
+  - name: v_promotions
+    columns:
+      - name: promotion_id
+        data_tests: [unique, not_null]
+
+  - name: v_regions
+    columns:
+      - name: region_id
+        data_tests: [unique, not_null]
