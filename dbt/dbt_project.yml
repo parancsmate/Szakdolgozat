@@ -15,3 +15,7 @@ models:
     dwh:
       +schema: dwh
       +materialized: table
+
+seeds:
+  retail_dbt:
+    +schema: mapping

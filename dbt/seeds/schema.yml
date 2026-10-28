@@ -1,0 +1,21 @@
+# Leképező táblák: source_value kisbetűs, az illesztés LOWER(TRIM(...)) alapján történik
+seeds:
+  - name: map_gender
+    columns:
+      - name: source_value
+        data_tests: [unique, not_null]
+
+  - name: map_category
+    columns:
+      - name: source_value
+        data_tests: [unique, not_null]
+
+  - name: map_store_type
+    columns:
+      - name: source_value
+        data_tests: [unique, not_null]
+
+  - name: map_payment_type
+    columns:
+      - name: source_value
+        data_tests: [unique, not_null]
