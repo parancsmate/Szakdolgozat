@@ -1,0 +1,40 @@
+snapshots:
+  - name: customers
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
+
+  - name: products
+    columns:
+      - name: product_id
+        data_tests:
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
+
+  - name: stores
+    columns:
+      - name: store_id
+        data_tests:
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
+
+  - name: promotions
+    columns:
+      - name: promotion_id
+        data_tests:
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
+
+  - name: regions
+    columns:
+      - name: region_id
+        data_tests:
+          - unique:
+              config:
+                where: "dbt_valid_to IS NULL"
