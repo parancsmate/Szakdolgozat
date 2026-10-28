@@ -1,4 +1,3 @@
-# Leképező táblák: source_value kisbetűs, az illesztés LOWER(TRIM(...)) alapján történik
 seeds:
   - name: map_gender
     columns:

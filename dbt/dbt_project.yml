@@ -7,6 +7,10 @@ model-paths: ["models"]
 target-path: "target"
 clean-targets: ["target"]
 
+vars:
+  dwh_start_date: '2020-01-01'
+  dwh_end_date: '2030-12-31'
+
 models:
   retail_dbt:
     hst:
