@@ -1,9 +1,10 @@
 
-{% snapshot customers %}
+{% snapshot hst_customers %}
 
 {{
     config(
         target_schema='hst',
+        alias='customers',
         unique_key='customer_id',
         strategy='check',
         check_cols=[

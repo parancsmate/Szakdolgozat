@@ -1,9 +1,10 @@
 
-{% snapshot regions %}
+{% snapshot hst_regions %}
 
 {{
     config(
         target_schema='hst',
+        alias='regions',
         unique_key='region_id',
         strategy='check',
         check_cols=[

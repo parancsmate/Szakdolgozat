@@ -1,9 +1,10 @@
 
-{% snapshot products %}
+{% snapshot hst_products %}
 
 {{
     config(
         target_schema='hst',
+        alias='products',
         unique_key='product_id',
         strategy='check',
         check_cols=[

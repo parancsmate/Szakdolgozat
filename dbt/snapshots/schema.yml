@@ -1,5 +1,5 @@
 snapshots:
-  - name: customers
+  - name: hst_customers
     columns:
       - name: customer_id
         data_tests:
@@ -7,7 +7,7 @@ snapshots:
               config:
                 where: "dbt_valid_to IS NULL"
 
-  - name: products
+  - name: hst_products
     columns:
       - name: product_id
         data_tests:
@@ -15,7 +15,7 @@ snapshots:
               config:
                 where: "dbt_valid_to IS NULL"
 
-  - name: stores
+  - name: hst_stores
     columns:
       - name: store_id
         data_tests:
@@ -23,7 +23,7 @@ snapshots:
               config:
                 where: "dbt_valid_to IS NULL"
 
-  - name: promotions
+  - name: hst_promotions
     columns:
       - name: promotion_id
         data_tests:
@@ -31,7 +31,7 @@ snapshots:
               config:
                 where: "dbt_valid_to IS NULL"
 
-  - name: regions
+  - name: hst_regions
     columns:
       - name: region_id
         data_tests:

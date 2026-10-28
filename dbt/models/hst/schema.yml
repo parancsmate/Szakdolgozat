@@ -1,5 +1,5 @@
 models:
-  - name: sales
+  - name: hst_sales
     columns:
       - name: sales_id
         data_tests: [unique, not_null]
