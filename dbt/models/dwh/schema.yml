@@ -5,3 +5,19 @@ models:
         data_tests: [unique, not_null]
       - name: date
         data_tests: [unique, not_null]
+
+  - name: dim_stores
+    columns:
+      - name: store_key
+        data_tests: [unique, not_null]
+      - name: store_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "valid_to IS NULL"
+      - name: store_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Szupermarket', 'Hipermarket', 'Diszkont', 'Kisbolt', 'Ismeretlen']
