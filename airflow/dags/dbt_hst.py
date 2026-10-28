@@ -44,4 +44,11 @@ with DAG(
         ),
     )
 
-    run_hst >> test_hst >> snapshot_dimensions
+    test_snapshots = BashOperator(
+        task_id="test_snapshots",
+        bash_command=DBT_COMMAND.format(
+            command="test --select path:snapshots"
+        ),
+    )
+
+    run_hst >> test_hst >> snapshot_dimensions >> test_snapshots
