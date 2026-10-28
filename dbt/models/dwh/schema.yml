@@ -122,3 +122,14 @@ models:
           - accepted_values:
               arguments:
                 values: ['Készpénz', 'Bankkártya', 'Utalvány', 'Ismeretlen']
+
+  - name: rejected_sales
+    columns:
+      - name: sales_id
+        data_tests: [unique, not_null]
+      - name: reject_reason
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Hiányzó dátum', 'Érvénytelen dátum', 'Érvénytelen mennyiség', 'Érvénytelen ár']
