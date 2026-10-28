@@ -6,5 +6,4 @@ __pycache__/
 dbt/target/
 dbt/logs/
 dbt/dbt_packages/
-
-Source_Generator/data_generator/__pycache__/
+dbt/.user.yml
