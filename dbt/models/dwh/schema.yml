@@ -54,3 +54,24 @@ models:
           - accepted_values:
               arguments:
                 values: ['Olcsó', 'Közép', 'Prémium', 'Ismeretlen']
+
+  - name: dim_customers
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                where: "valid_to IS NULL"
+      - name: gender
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Férfi', 'Nő', 'Ismeretlen', 'Nem törzsvásárló']
+      - name: age_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['18-24', '25-34', '35-44', '45-54', '55-64', '65+', 'Ismeretlen', 'Nem törzsvásárló']
