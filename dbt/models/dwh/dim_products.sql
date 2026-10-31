@@ -3,7 +3,7 @@ WITH product_versions AS (
         p.product_id,
         p.product_code,
         COALESCE(c.category, 'Ismeretlen') AS category,
-        p.unit_price,
+        ABS(p.unit_price) AS unit_price,
         p.is_active,
         p.dbt_valid_from,
         p.dbt_valid_to,
