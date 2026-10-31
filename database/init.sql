@@ -15,15 +15,23 @@ CREATE DATABASE airflow;
 
 
 CREATE TABLE control.etl_runs (
-    run_id          BIGSERIAL PRIMARY KEY,
-    pipeline_name   VARCHAR(100) NOT NULL,
-    start_time      TIMESTAMP NOT NULL,
-    end_time        TIMESTAMP,
+    run_id          VARCHAR(250) PRIMARY KEY,
+    started_at      TIMESTAMP NOT NULL,
+    finished_at     TIMESTAMP,
+    status          VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE control.etl_steps (
+    step_id         BIGSERIAL PRIMARY KEY,
+    run_id          VARCHAR(250) NOT NULL REFERENCES control.etl_runs (run_id),
+    layer           VARCHAR(20) NOT NULL,
+    step_type       VARCHAR(20) NOT NULL,
+    step_name       VARCHAR(250) NOT NULL,
     status          VARCHAR(20) NOT NULL,
-    source_rows     INTEGER,
-    processed_rows  INTEGER,
-    failed_rows     INTEGER,
-    error_message   TEXT
+    rows_affected   INTEGER,
+    started_at      TIMESTAMP,
+    finished_at     TIMESTAMP,
+    message         TEXT
 );
 
 CREATE TABLE staging.sales (
@@ -36,20 +44,14 @@ CREATE TABLE staging.sales (
     quantity        VARCHAR,
     unit_price      VARCHAR,
     total_price     VARCHAR,
-    payment_type    VARCHAR,
-    load_id         VARCHAR   NOT NULL,
-    source_row      INTEGER   NOT NULL,
-    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
+    payment_type    VARCHAR
 );
 
 CREATE TABLE staging.stores (
     store_id        VARCHAR,
     store_name      VARCHAR,
     store_type      VARCHAR,
-    region_id       VARCHAR,
-    load_id         VARCHAR   NOT NULL,
-    source_row      INTEGER   NOT NULL,
-    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
+    region_id       VARCHAR
 );
 
 CREATE TABLE staging.loyalty_customers (
@@ -58,10 +60,7 @@ CREATE TABLE staging.loyalty_customers (
     last_name       VARCHAR,
     gender          VARCHAR,
     birth_date      VARCHAR,
-    region_id       VARCHAR,
-    load_id         VARCHAR   NOT NULL,
-    source_row      INTEGER   NOT NULL,
-    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
+    region_id       VARCHAR
 );
 
 CREATE TABLE staging.products (
@@ -69,10 +68,7 @@ CREATE TABLE staging.products (
     product_code    VARCHAR,
     category        VARCHAR,
     unit_price      VARCHAR,
-    is_active       VARCHAR,
-    load_id         VARCHAR   NOT NULL,
-    source_row      INTEGER   NOT NULL,
-    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
+    is_active       VARCHAR
 );
 
 CREATE TABLE staging.promotions (
@@ -81,17 +77,11 @@ CREATE TABLE staging.promotions (
     discount_percent VARCHAR,
     promotion_name  VARCHAR,
     start_date      VARCHAR,
-    end_date        VARCHAR,
-    load_id         VARCHAR   NOT NULL,
-    source_row      INTEGER   NOT NULL,
-    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
+    end_date        VARCHAR
 );
 
 CREATE TABLE staging.regions (
     region_id       VARCHAR,
     country         VARCHAR,
-    city            VARCHAR,
-    load_id         VARCHAR   NOT NULL,
-    source_row      INTEGER   NOT NULL,
-    loaded_at       TIMESTAMP NOT NULL DEFAULT now()
+    city            VARCHAR
 );

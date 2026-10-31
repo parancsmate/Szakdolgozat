@@ -2,11 +2,8 @@ from pathlib import Path
 
 import pandas as pd
 from airflow.providers.postgres.hooks.postgres import PostgresHook
-from airflow.sdk import get_current_context
 
 POSTGRES_CONN_ID = "retail_dwh"
-
-TECHNICAL_FIELDS = ["load_id", "source_row"]
 
 
 def check_source(source_path: str):
@@ -46,23 +43,13 @@ def load_csv_to_staging(
 
     df = df[target_fields]
 
-    load_id = get_current_context()["run_id"]
-
     rows = [
-        (
-            *(value if value != "" else None for value in row),
-            load_id,
-            row_number,
-        )
-        for row_number, row in enumerate(
-            df.itertuples(index=False, name=None),
-            start=1,
-        )
+        tuple(value if value != "" else None for value in row)
+        for row in df.itertuples(index=False, name=None)
     ]
 
-    all_fields = target_fields + TECHNICAL_FIELDS
-    columns = ", ".join(all_fields)
-    placeholders = ", ".join(["%s"] * len(all_fields))
+    columns = ", ".join(target_fields)
+    placeholders = ", ".join(["%s"] * len(target_fields))
 
     hook = PostgresHook(
         postgres_conn_id=POSTGRES_CONN_ID
@@ -83,15 +70,12 @@ def load_csv_to_staging(
 
 
 def validate_staging(table_name: str):
-    load_id = get_current_context()["run_id"]
-
     hook = PostgresHook(
         postgres_conn_id=POSTGRES_CONN_ID
     )
 
     row_count = hook.get_first(
-        f"SELECT COUNT(*) FROM {table_name} WHERE load_id = %s;",
-        parameters=(load_id,),
+        f"SELECT COUNT(*) FROM {table_name};"
     )[0]
 
     if row_count == 0:
