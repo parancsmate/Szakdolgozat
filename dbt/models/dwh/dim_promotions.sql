@@ -28,9 +28,9 @@ SELECT
     discount_percent,
     CASE
         WHEN discount_percent IS NULL THEN 'Ismeretlen'
-        WHEN discount_percent <= 15 THEN 'Kis'
+        WHEN discount_percent <= 15 THEN 'Alacsony'
         WHEN discount_percent <= 30 THEN 'Közepes'
-        ELSE 'Nagy'
+        ELSE 'Magas'
     END AS discount_band,
     promotion_name,
     start_date,
