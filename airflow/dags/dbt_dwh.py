@@ -7,12 +7,17 @@ from airflow.providers.standard.operators.bash import BashOperator
 
 DBT_DIR = "/opt/airflow/dbt"
 DBT_PROFILES_DIR = "/opt/airflow/dbt"
+DBT_VARS = """--vars '{"etl_run_id": "{{ (dag_run.conf or {}).get("etl_run_id", "") }}"}'"""
 
-DBT_COMMAND = (
-    f"dbt {{command}} "
-    f"--project-dir {DBT_DIR} "
-    f"--profiles-dir {DBT_PROFILES_DIR}"
-)
+
+def dbt_command(command: str) -> str:
+    return (
+        f"dbt {command} "
+        f"--project-dir {DBT_DIR} "
+        f"--profiles-dir {DBT_PROFILES_DIR} "
+        + DBT_VARS
+    )
+
 
 with DAG(
     dag_id="dbt_dwh",
@@ -25,30 +30,22 @@ with DAG(
 
     seed_mappings = BashOperator(
         task_id="seed_mappings",
-        bash_command=DBT_COMMAND.format(
-            command="seed"
-        ),
+        bash_command=dbt_command("seed"),
     )
 
     test_seeds = BashOperator(
         task_id="test_seeds",
-        bash_command=DBT_COMMAND.format(
-            command="test --select path:seeds"
-        ),
+        bash_command=dbt_command("test --select path:seeds"),
     )
 
     run_dwh = BashOperator(
         task_id="run_dwh_models",
-        bash_command=DBT_COMMAND.format(
-            command="run --select path:models/dwh"
-        ),
+        bash_command=dbt_command("run --select path:models/dwh"),
     )
 
     test_dwh = BashOperator(
         task_id="test_dwh_models",
-        bash_command=DBT_COMMAND.format(
-            command="test --select path:models/dwh"
-        ),
+        bash_command=dbt_command("test --select path:models/dwh"),
     )
 
     seed_mappings >> test_seeds >> run_dwh >> test_dwh

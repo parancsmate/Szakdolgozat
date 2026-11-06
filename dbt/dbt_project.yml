@@ -7,6 +7,8 @@ model-paths: ["models"]
 target-path: "target"
 clean-targets: ["target"]
 
+on-run-end: "{{ log_run_results(results) }}"
+
 vars:
   dwh_start_date: '2020-01-01'
   dwh_end_date: '2030-12-31'

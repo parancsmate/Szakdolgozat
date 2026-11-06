@@ -7,12 +7,17 @@ from airflow.providers.standard.operators.bash import BashOperator
 
 DBT_DIR = "/opt/airflow/dbt"
 DBT_PROFILES_DIR = "/opt/airflow/dbt"
+DBT_VARS = """--vars '{"etl_run_id": "{{ (dag_run.conf or {}).get("etl_run_id", "") }}"}'"""
 
-DBT_COMMAND = (
-    f"dbt {{command}} "
-    f"--project-dir {DBT_DIR} "
-    f"--profiles-dir {DBT_PROFILES_DIR}"
-)
+
+def dbt_command(command: str) -> str:
+    return (
+        f"dbt {command} "
+        f"--project-dir {DBT_DIR} "
+        f"--profiles-dir {DBT_PROFILES_DIR} "
+        + DBT_VARS
+    )
+
 
 with DAG(
     dag_id="dbt_hst",
@@ -25,30 +30,22 @@ with DAG(
 
     run_hst = BashOperator(
         task_id="run_hst_models",
-        bash_command=DBT_COMMAND.format(
-            command="run --select path:models/hst"
-        ),
+        bash_command=dbt_command("run --select path:models/hst"),
     )
 
     test_hst = BashOperator(
         task_id="test_hst_models",
-        bash_command=DBT_COMMAND.format(
-            command="test --select path:models/hst"
-        ),
+        bash_command=dbt_command("test --select path:models/hst"),
     )
 
     snapshot_dimensions = BashOperator(
         task_id="snapshot_hst",
-        bash_command=DBT_COMMAND.format(
-            command="snapshot --select path:snapshots"
-        ),
+        bash_command=dbt_command("snapshot --select path:snapshots"),
     )
 
     test_snapshots = BashOperator(
         task_id="test_snapshots",
-        bash_command=DBT_COMMAND.format(
-            command="test --select path:snapshots"
-        ),
+        bash_command=dbt_command("test --select path:snapshots"),
     )
 
     run_hst >> test_hst >> snapshot_dimensions >> test_snapshots

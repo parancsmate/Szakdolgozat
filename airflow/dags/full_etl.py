@@ -2,9 +2,12 @@
 from datetime import datetime
 
 from airflow import DAG
+from airflow.providers.standard.operators.python import PythonOperator
 from airflow.providers.standard.operators.trigger_dagrun import (
     TriggerDagRunOperator,
 )
+
+from src.control.logger import finish_run, start_run
 
 STAGING_DAGS = [
     "staging_products",
@@ -14,6 +17,8 @@ STAGING_DAGS = [
     "staging_promotions",
     "staging_sales",
 ]
+
+CHILD_DAGS = STAGING_DAGS + ["dbt_hst", "dbt_dwh"]
 
 with DAG(
     dag_id="full_etl",
@@ -25,36 +30,41 @@ with DAG(
     tags=["etl", "pipeline"],
 ) as dag:
 
-    previous_task = None
+    start = PythonOperator(
+        task_id="start_run",
+        python_callable=start_run,
+        op_kwargs={"run_id": "{{ run_id }}"},
+    )
 
-    for dag_name in STAGING_DAGS:
-        trigger_staging = TriggerDagRunOperator(
+    triggers = [
+        TriggerDagRunOperator(
             task_id=f"trigger_{dag_name}",
             trigger_dag_id=dag_name,
+            conf={"etl_run_id": "{{ run_id }}"},
             wait_for_completion=True,
             poke_interval=10,
             reset_dag_run=False,
         )
+        for dag_name in CHILD_DAGS
+    ]
 
-        if previous_task is not None:
-            previous_task >> trigger_staging
-
-        previous_task = trigger_staging
-
-    trigger_dbt_hst = TriggerDagRunOperator(
-        task_id="trigger_dbt_hst",
-        trigger_dag_id="dbt_hst",
-        wait_for_completion=True,
-        poke_interval=10,
-        reset_dag_run=False,
+    finish_success = PythonOperator(
+        task_id="finish_run_success",
+        python_callable=finish_run,
+        op_kwargs={"run_id": "{{ run_id }}", "status": "success"},
     )
 
-    trigger_dbt_dwh = TriggerDagRunOperator(
-        task_id="trigger_dbt_dwh",
-        trigger_dag_id="dbt_dwh",
-        wait_for_completion=True,
-        poke_interval=10,
-        reset_dag_run=False,
+    finish_failed = PythonOperator(
+        task_id="finish_run_failed",
+        python_callable=finish_run,
+        op_kwargs={"run_id": "{{ run_id }}", "status": "failed"},
+        trigger_rule="one_failed",
     )
 
-    previous_task >> trigger_dbt_hst >> trigger_dbt_dwh
+    previous_task = start
+    for trigger in triggers:
+        previous_task >> trigger
+        previous_task = trigger
+
+    previous_task >> finish_success
+    [start, *triggers] >> finish_failed
