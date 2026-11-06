@@ -32,7 +32,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['Kis', 'Közepes', 'Nagy', 'Ismeretlen', 'Nincs akció']
+                values: ['Alacsony', 'Közepes', 'Magas', 'Ismeretlen', 'Nincs akció']
 
   - name: dim_products
     columns:
