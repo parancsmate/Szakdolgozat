@@ -4,6 +4,7 @@ from airflow import DAG
 from airflow.providers.standard.operators.python import PythonOperator
 from airflow.sdk import Param
 
+from src.control.logger import log_staging_failure, log_staging_success
 from src.staging.staging_loader import (
     check_source,
     load_csv_to_staging,
@@ -113,6 +114,8 @@ for dag_id, config in STAGING_CONFIGS.items():
                 "table_name": config["table"],
                 "target_fields": config["fields"],
             },
+            on_success_callback=log_staging_success,
+            on_failure_callback=log_staging_failure,
         )
 
         validate = PythonOperator(
