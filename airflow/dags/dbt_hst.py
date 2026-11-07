@@ -28,14 +28,14 @@ with DAG(
     tags=["dbt", "hst", "etl"],
 ) as dag:
 
-    run_hst = BashOperator(
-        task_id="run_hst_models",
-        bash_command=dbt_command("run --select path:models/hst"),
+    run_views = BashOperator(
+        task_id="run_hst_views",
+        bash_command=dbt_command("run --select path:models/hst --exclude hst_sales"),
     )
 
-    test_hst = BashOperator(
-        task_id="test_hst_models",
-        bash_command=dbt_command("test --select path:models/hst"),
+    test_views = BashOperator(
+        task_id="test_hst_views",
+        bash_command=dbt_command("test --select path:models/hst --exclude hst_sales"),
     )
 
     snapshot_dimensions = BashOperator(
@@ -48,4 +48,14 @@ with DAG(
         bash_command=dbt_command("test --select path:snapshots"),
     )
 
-    run_hst >> test_hst >> snapshot_dimensions >> test_snapshots
+    run_sales = BashOperator(
+        task_id="run_hst_sales",
+        bash_command=dbt_command("run --select hst_sales"),
+    )
+
+    test_sales = BashOperator(
+        task_id="test_hst_sales",
+        bash_command=dbt_command("test --select hst_sales"),
+    )
+
+    run_views >> test_views >> snapshot_dimensions >> test_snapshots >> run_sales >> test_sales
