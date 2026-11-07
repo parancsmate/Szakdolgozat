@@ -2,7 +2,6 @@ from datetime import datetime
 
 from airflow import DAG
 from airflow.providers.standard.operators.python import PythonOperator
-from airflow.sdk import Param
 
 from src.control.logger import log_staging_failure, log_staging_success
 from src.staging.staging_loader import (
@@ -11,12 +10,12 @@ from src.staging.staging_loader import (
     validate_staging,
 )
 
-DATA_DIR = "/opt/airflow/data/batch_{{ params.batch }}"
+DATA_DIR = "/opt/airflow/data/incoming"
 
 
 STAGING_CONFIGS = {
     "staging_sales": {
-        "source": "/opt/airflow/data/sales.csv",
+        "source": f"{DATA_DIR}/sales.csv",
         "table": "staging.sales",
         "fields": [
             "sales_id",
@@ -29,20 +28,22 @@ STAGING_CONFIGS = {
             "unit_price",
             "total_price",
             "payment_type",
+            "snapshot_date",
         ],
     },
     "staging_stores": {
-        "source": "/opt/airflow/data/stores.csv",
+        "source": f"{DATA_DIR}/stores.csv",
         "table": "staging.stores",
         "fields": [
             "store_id",
             "store_name",
             "store_type",
             "region_id",
+            "snapshot_date",
         ],
     },
     "staging_customers": {
-        "source": "/opt/airflow/data/loyalty_customers.csv",
+        "source": f"{DATA_DIR}/loyalty_customers.csv",
         "table": "staging.loyalty_customers",
         "fields": [
             "customer_id",
@@ -51,10 +52,11 @@ STAGING_CONFIGS = {
             "gender",
             "birth_date",
             "region_id",
+            "snapshot_date",
         ],
     },
     "staging_products": {
-        "source": "/opt/airflow/data/products.csv",
+        "source": f"{DATA_DIR}/products.csv",
         "table": "staging.products",
         "fields": [
             "product_id",
@@ -62,10 +64,11 @@ STAGING_CONFIGS = {
             "category",
             "unit_price",
             "is_active",
+            "snapshot_date",
         ],
     },
     "staging_promotions": {
-        "source": "/opt/airflow/data/promotions.csv",
+        "source": f"{DATA_DIR}/promotions.csv",
         "table": "staging.promotions",
         "fields": [
             "promotion_id",
@@ -74,15 +77,17 @@ STAGING_CONFIGS = {
             "promotion_name",
             "start_date",
             "end_date",
+            "snapshot_date",
         ],
     },
     "staging_regions": {
-        "source": "/opt/airflow/data/regions.csv",
+        "source": f"{DATA_DIR}/regions.csv",
         "table": "staging.regions",
         "fields": [
             "region_id",
             "country",
             "city",
+            "snapshot_date",
         ],
     },
 }
