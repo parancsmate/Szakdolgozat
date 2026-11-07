@@ -28,3 +28,8 @@ models:
     columns:
       - name: region_id
         data_tests: [unique, not_null]
+
+  - name: v_delivery
+    columns:
+      - name: snapshot_date
+        data_tests: [not_null]
