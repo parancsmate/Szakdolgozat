@@ -5,10 +5,12 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
     AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
+    AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/config/airflow_password.json
     AIRFLOW__API_AUTH__JWT_SECRET: "szakdolgozat-airflow-jwt-secret-change-me"
     AIRFLOW__API__SECRET_KEY: "szakdolgozat-airflow-api-secret-change-me"
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-webserver:8080/execution/
     AIRFLOW__CORE__FERNET_KEY: "MnOpicIrcwYhwJ6h1mUwXpU3oQvmsji1KMpQLTDd4kM="
+    AIRFLOW_CONN_RETAIL_DWH: postgres://postgres:postgres@postgres:5432/retail_dwh
     PYTHONPATH: /opt/airflow
     _PIP_ADDITIONAL_REQUIREMENTS: "dbt-core==1.12.6 dbt-postgres==1.11.0"
     DBT_PROFILES_DIR: /opt/airflow/dbt
@@ -19,6 +21,7 @@ x-airflow-common: &airflow-common
     - ./Source_Generator/data:/opt/airflow/data
     - ./airflow/src:/opt/airflow/src
     - ./dbt:/opt/airflow/dbt
+    - ./airflow/airflow_password.json:/opt/airflow/config/airflow_password.json
     
 
 services:
@@ -46,8 +49,6 @@ services:
       - -c
       - |
         airflow db migrate
-        airflow connections delete retail_dwh || true
-        airflow connections add 'retail_dwh' --conn-uri 'postgres://postgres:postgres@postgres:5432/retail_dwh'
 
   airflow-webserver:
     <<: *airflow-common
@@ -78,7 +79,7 @@ services:
       - airflow-init
     command: dag-processor
   
-  
+
   dbt:
     build:
       context: ./dbt
