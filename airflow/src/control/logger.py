@@ -2,6 +2,12 @@ from airflow.providers.postgres.hooks.postgres import PostgresHook
 
 POSTGRES_CONN_ID = "retail_dwh"
 
+STAGING_STEP_TYPES = {
+    "check_source": "check",
+    "load_to_staging": "load",
+    "validate_staging": "validate",
+}
+
 
 def start_run(run_id: str):
     PostgresHook(postgres_conn_id=POSTGRES_CONN_ID).run(
@@ -50,8 +56,8 @@ def log_staging_success(context):
     log_step(
         run_id,
         "staging",
-        "load",
-        context["task"].op_kwargs["table_name"],
+        STAGING_STEP_TYPES[ti.task_id],
+        context["params"]["table_name"],
         "success",
         ti.xcom_pull(task_ids=ti.task_id),
         ti.start_date,
@@ -68,8 +74,8 @@ def log_staging_failure(context):
     log_step(
         run_id,
         "staging",
-        "load",
-        context["task"].op_kwargs["table_name"],
+        STAGING_STEP_TYPES[ti.task_id],
+        context["params"]["table_name"],
         "error",
         None,
         ti.start_date,

@@ -101,6 +101,7 @@ for dag_id, config in STAGING_CONFIGS.items():
         schedule=None,
         catchup=False,
         tags=["staging"],
+        params={"table_name": config["table"]},
     ) as dag:
 
         check = PythonOperator(
@@ -109,6 +110,7 @@ for dag_id, config in STAGING_CONFIGS.items():
             op_kwargs={
                 "source_path": config["source"],
             },
+            on_failure_callback=log_staging_failure,
         )
 
         load = PythonOperator(
@@ -129,6 +131,7 @@ for dag_id, config in STAGING_CONFIGS.items():
             op_kwargs={
                 "table_name": config["table"],
             },
+            on_failure_callback=log_staging_failure,
         )
 
         check >> load >> validate
