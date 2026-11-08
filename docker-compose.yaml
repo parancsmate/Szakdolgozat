@@ -78,17 +78,7 @@ services:
       - postgres
       - airflow-init
     command: dag-processor
-  
 
-  dbt:
-    build:
-      context: ./dbt
-    container_name: szakdolgozat-dbt
-    working_dir: /usr/app
-    volumes:
-      - ./dbt:/usr/app
-      - ./dbt/profiles.yml:/root/.dbt/profiles.yml:ro
-    profiles:
-      - dbt
+
 volumes:
   postgres_data:
