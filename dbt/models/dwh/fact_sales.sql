@@ -6,20 +6,17 @@ WITH valid_sales AS (
 
 priced_sales AS (
     SELECT
-        s.*,
-        p.product_key,
+        *,
         CASE
-            WHEN s.total_price IS NULL OR s.unit_price * s.quantity = s.total_price
-                THEN s.unit_price
-            WHEN p.unit_price * s.quantity = s.total_price
-                THEN p.unit_price
-            ELSE s.unit_price
+            WHEN unit_price IS NULL
+                THEN list_price
+            WHEN total_price IS NULL OR unit_price * quantity = total_price
+                THEN unit_price
+            WHEN list_price * quantity = total_price
+                THEN list_price
+            ELSE unit_price
         END AS corrected_unit_price
-    FROM valid_sales s
-    LEFT JOIN {{ ref('dim_products') }} p
-        ON s.product_id = p.product_id
-        AND s.sales_date >= p.valid_from
-        AND s.sales_date < COALESCE(p.valid_to, DATE '9999-12-31')
+    FROM valid_sales
 )
 
 SELECT
