@@ -6,6 +6,8 @@ CREATE SCHEMA IF NOT EXISTS hst;
 
 CREATE SCHEMA IF NOT EXISTS control;
 
+CREATE SCHEMA IF NOT EXISTS mapping;
+
 
 
 
@@ -91,3 +93,15 @@ CREATE TABLE staging.regions (
     city            VARCHAR,
     snapshot_date   VARCHAR
 );
+
+
+CREATE ROLE web_reader LOGIN PASSWORD 'web_reader';
+
+GRANT CONNECT ON DATABASE retail_dwh TO web_reader;
+
+GRANT USAGE ON SCHEMA staging, hst, dwh, mapping, control TO web_reader;
+
+GRANT SELECT ON ALL TABLES IN SCHEMA staging, hst, dwh, mapping, control TO web_reader;
+
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA staging, hst, dwh, mapping, control
+    GRANT SELECT ON TABLES TO web_reader;
