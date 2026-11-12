@@ -4,6 +4,7 @@ x-airflow-common: &airflow-common
     AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://postgres:postgres@postgres:5432/airflow
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
     AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin"
     AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/config/airflow_password.json
     AIRFLOW__API_AUTH__JWT_SECRET: "szakdolgozat-airflow-jwt-secret-change-me"
@@ -78,7 +79,26 @@ services:
       - postgres
       - airflow-init
     command: dag-processor
-
+  
+  
+  monitor:
+    build:
+      context: ./web
+    container_name: szakdolgozat-monitor
+    restart: unless-stopped
+    depends_on:
+      - postgres
+      - airflow-webserver
+    environment:
+      DATABASE_URL: postgresql://web_reader:web_reader@postgres:5432/retail_dwh
+      AIRFLOW_URL: http://airflow-webserver:8080
+      AIRFLOW_USERNAME: admin
+      AIRFLOW_PASSWORD: admin
+      DATA_DIR: /data
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./Source_Generator/data:/data
 
 volumes:
   postgres_data:
