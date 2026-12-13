@@ -1,3 +1,7 @@
+A forrásfájlok a staging rétegen és a történetet őrző HST rétegen át jutnak el a DWH csillagsémáig.
+A folyamatot Apache Airflow vezérli, az átalakításokat a dbt végzi, a betöltést egy Streamlit felületről lehet indítani és követni.
+
+
 ELŐFELTÉTELEK
 -------------
 
